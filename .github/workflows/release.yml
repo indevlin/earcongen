@@ -390,8 +390,8 @@ jobs:
           VERSION="${{ needs.verify.outputs.version }}"
           # Pull the section for this version out of CHANGELOG.md.
           awk -v v="$VERSION" '
-            $0 ~ "^## \\[" v "\\]" { flag = 1; next }
-            flag && /^## \[/ { exit }
+            $0 ~ "^## Released in " v "[[:space:]]*$" { flag = 1; next }
+            flag && /^## / { exit }
             flag { print }
           ' CHANGELOG.md > release-notes.md
           if [ ! -s release-notes.md ]; then

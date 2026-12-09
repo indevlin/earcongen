@@ -226,5 +226,15 @@ EOF
     sed 's/^/  /' "earcongen-${VERSION}.sha256" )
 fi
 
+# ── Name ────────────────────────────────────────────────────────────────────
+# The loose binary (or -D folder) in dist/ is named EarconGen-VERSION-PLATFORM,
+# after packaging and the checksum. A macOS .app keeps its bundle name.
+FINAL="dist/${BINARY}-${VERSION}-${PLATFORM}"
+if [ "$OS" = windows ] && [ -f "dist/${BINARY}.exe" ]; then
+  mv -f "dist/${BINARY}.exe" "${FINAL}.exe"; echo "  binary: ${FINAL}.exe"
+elif [ "$OS" != macos ] && [ -e "dist/${BINARY}" ]; then
+  rm -rf "$FINAL"; mv "dist/${BINARY}" "$FINAL"; echo "  binary: $FINAL"
+fi
+
 say "Done"
 ls -la dist/

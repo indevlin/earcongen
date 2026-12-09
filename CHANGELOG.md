@@ -1,9 +1,6 @@
-# Changelog
+# earcongen CHANGELOG
 
-All notable changes to earcongen are documented here.
-
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
-Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/).
+Last updated: 20261118
 
 **Versions are `YYYYMMDD` datestamps.** The version lives in the plain-text
 `version` file at the repository root, and a release tag must match it
@@ -18,7 +15,18 @@ format**. The `core` family's output is pinned by SHA-256 in
 `tests/test_earcongen.py`; any release that changes those hashes changes
 what users hear, and will say so here.
 
-## [20261118]
+---
+
+## Unreleased
+
+### Changed: local builds
+- `scripts/build_local.sh` names the binary in `dist/` for the release, `EarconGen-<version>-<platform>` (`.exe` on Windows), after the archives and checksum are made. A macOS `.app` keeps its name.
+- The release workflow reads this file's `## Released in <version>` sections for the release notes.
+- `.gitignore` covers key material, logs and editor files.
+
+No change to the audio.
+
+## Released in 20261118
 
 First tagged release. `20261106` was set in the `version` file but never
 published: its workflow run failed before the release job.
@@ -56,7 +64,7 @@ No change to the audio. The `core` family's SHA-256 hashes in
   with `--clobber` rather than failing on the second attempt. Every
   remaining `uses:` is an `actions/*` step.
 
-## [20260908]
+## Released in 20260908
 
 First release. Everything below is new.
 
