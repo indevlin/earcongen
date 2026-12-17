@@ -20,7 +20,9 @@ what users hear, and will say so here.
 ## Unreleased
 
 ### Changed: local builds
-- `scripts/build_local.sh` names the binary in `dist/` for the release, `EarconGen-<version>-<platform>` (`.exe` on Windows), after the archives and checksum are made. A macOS `.app` keeps its name.
+- `scripts/build.sh` replaces `scripts/build_local.sh`, with `scripts/build.ps1` for Windows. Everything it makes is in `dist/`: `EarconGen-<version>-<platform>`, with `linux`, `macos` or `windows` for the platform, its archive, and its checksums.
+- `--deps`, `--clean`, `--no-archive` and `--install` are new. The smoke test always runs. `--dir` and `--skip-tests` are gone, and `--no-package` is `--no-archive`.
+- The archives' contents are in a folder named for the build. Released archives are unchanged.
 - The release workflow reads this file's `## Released in <version>` sections for the release notes.
 - `.gitignore` covers key material, logs and editor files.
 

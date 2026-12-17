@@ -39,8 +39,8 @@ in every release archive alongside it. A link would not satisfy this.
 Qt.** The complete source of this application is public, the PyInstaller
 build configuration is in `packaging/`, and PySide6 is a `pip install`
 away. Anyone can therefore rebuild these binaries against their own build
-of Qt, using `scripts/build_local.sh`, which is the same build the release
-workflow runs.
+of Qt, using `scripts/build.sh`, which builds from the same PyInstaller spec as
+the release workflow.
 
 **Modifications.** Qt is used unmodified.
 

@@ -456,15 +456,18 @@ prefix, or the workflow stops before it builds anything.
 
 ```bash
 pip install -r requirements-dev.txt
-scripts/build_local.sh --check     # tests, build, smoke-test, package
+scripts/build.sh --check           # tests, build, smoke-test, package
 ```
 
-`scripts/build_local.sh` runs the same steps as
-`.github/workflows/release.yml`: the same preflight, the same PyInstaller
-invocation, the same `--cli version` smoke test, the same archive layout,
-the same checksum file. If it passes here and fails in CI, the difference
-is the runner rather than the tree, which is the whole point of being able
-to run it locally.
+`scripts/build.sh` (`scripts\build.ps1` on Windows) builds for the machine
+it runs on, and puts everything in `dist/`: the binary,
+`EarconGen-<version>-<platform>`; an archive of it with the licence texts
+and the two command-line tools; and a `.sha256` for both. `--install` puts
+the binary in `~/.local/bin` as well. `--help` lists the rest.
+
+The release workflow runs the same PyInstaller spec and the same
+`--cli version` smoke test. The archives it publishes also name the
+processor, as in `linux-x86_64`.
 
 Local builds are not signed. Signing belongs to the workflow, which holds
 the key; a signature made on a workstation would prove nothing about the
@@ -483,7 +486,7 @@ earcongui.py            the graphical front end (entry point)
 gui/                    the window: controls, playback, platform paths
 version                 YYYYMMDD datestamp; the release tag must match
 packaging/              PyInstaller spec and shared build configuration
-scripts/build_local.sh  the release build, runnable on a workstation
+scripts/build.sh        a local build, into dist/; build.ps1 on Windows
 tests/                  including SHA-256 pins on the core family's audio
 licenses/               LGPL and GPL texts shipped inside every binary
 README.md               this file — what and why
