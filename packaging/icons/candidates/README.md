@@ -19,20 +19,12 @@ Swap them freely — each file is a dozen lines.
 
 ## Turning the winner into build inputs
 
-The build looks for `../earcongen.ico` and `../earcongen.icns` and
-carries on without them.
+The build looks for `../earcongen.ico` and carries on without it.
 
 ```bash
 # Windows
 magick -background none candidates/WINNER.svg -define icon:auto-resize=256,128,64,48,32,16 earcongen.ico
 
-# macOS, on a Mac
-mkdir earcongen.iconset
-for s in 16 32 64 128 256 512; do
-  magick -background none candidates/WINNER.svg -resize ${s}x${s} earcongen.iconset/icon_${s}x${s}.png
-  magick -background none candidates/WINNER.svg -resize $((s*2))x$((s*2)) earcongen.iconset/icon_${s}x${s}@2x.png
-done
-iconutil -c icns earcongen.iconset
 ```
 
 Check the 16px render before committing. Anything that survives that

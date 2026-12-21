@@ -845,9 +845,6 @@ def write_wav(path: Path, sig: np.ndarray, stereo: bool = False) -> None:
 
 def play(path: Path) -> None:
     """Play a file with the first available system player, if any."""
-    if sys.platform == "darwin" and shutil.which("afplay"):
-        subprocess.run(["afplay", str(path)], check=False)
-        return
     if sys.platform.startswith("win"):
         try:
             import winsound

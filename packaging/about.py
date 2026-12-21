@@ -14,7 +14,7 @@ REQUIRES = ["-r", "requirements-dev.txt"]
 MODULES = ["numpy", "PySide6"]
 #: The command-line tools ship as source, beside the licence texts that
 #: LGPLv3 4(b) requires.
-INCLUDE = ["LICENSE", "THIRD-PARTY-NOTICES.md", "README.md", "USAGE.md",
+INCLUDE = ["LICENSE", "THIRD-PARTY-NOTICES.md", "README.md", "docs",
            "CHANGELOG.md", "earcongen.py", "earconcheck.py", "licenses"]
 
 

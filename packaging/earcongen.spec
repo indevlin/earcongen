@@ -15,7 +15,6 @@ from build_common import ROOT, analysis_kwargs  # noqa: E402
 
 APP_NAME = "EarconGen"
 ICON = ROOT / "packaging" / "icons" / "earcongen.ico"
-ICNS = ROOT / "packaging" / "icons" / "earcongen.icns"
 
 a = Analysis(**analysis_kwargs("earcongui.py"))
 pyz = PYZ(a.pure)
@@ -24,8 +23,6 @@ pyz = PYZ(a.pure)
 icon = None
 if sys.platform == "win32" and ICON.is_file():
     icon = str(ICON)
-elif sys.platform == "darwin" and ICNS.is_file():
-    icon = str(ICNS)
 
 exe = EXE(
     pyz,
@@ -41,27 +38,7 @@ exe = EXE(
     runtime_tmpdir=None,
     console=False,      # GUI application: no console window
     disable_windowed_traceback=False,
-    argv_emulation=False,
     target_arch=None,
-    codesign_identity=None,
-    entitlements_file=None,
     icon=icon,
 )
 
-if sys.platform == "darwin":
-    app = BUNDLE(
-        exe,
-        name=f"{APP_NAME}.app",
-        icon=icon,
-        bundle_identifier="net.indevlin.earcongen",
-        info_plist={
-            "CFBundleName": APP_NAME,
-            "CFBundleDisplayName": "earcongen",
-            "CFBundleShortVersionString": (ROOT / "version").read_text().strip(),
-            "NSHighResolutionCapable": True,
-            "LSMinimumSystemVersion": "11.0",
-            "NSHumanReadableCopyright": (
-                "MIT licensed. Uses Qt for Python under the LGPL v3."
-            ),
-        },
-    )

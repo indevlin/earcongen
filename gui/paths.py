@@ -73,14 +73,11 @@ def _windows_appdata() -> Path:
 
 
 def config_dir() -> Path:
-    """Settings directory: Roaming AppData, Application Support, or
-    $XDG_CONFIG_HOME."""
+    """Settings directory: Roaming AppData, or $XDG_CONFIG_HOME."""
     if is_portable():
         return binary_dir() / "config"
     if sys.platform == "win32":
         return _windows_appdata() / APP_NAME
-    if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support" / APP_NAME
     xdg = os.environ.get("XDG_CONFIG_HOME")
     base = Path(xdg) if xdg else Path.home() / ".config"
     return base / APP_NAME
@@ -94,7 +91,7 @@ def settings_file() -> Path:
 def default_output_base() -> Path:
     """Output base offered on a first run.
 
-    Documents on Windows and macOS; on Linux $XDG_DOCUMENTS_DIR if set
+    Documents on Windows; on Linux $XDG_DOCUMENTS_DIR if set
     and present, then ~/Documents, ~/Music, and finally the home
     directory.
     """
@@ -102,8 +99,6 @@ def default_output_base() -> Path:
         return binary_dir() / DEFAULT_OUTPUT_DIRNAME
     if sys.platform == "win32":
         return _windows_documents() / APP_NAME
-    if sys.platform == "darwin":
-        return Path.home() / "Documents" / APP_NAME
 
     xdg_docs = os.environ.get("XDG_DOCUMENTS_DIR")
     if xdg_docs:
@@ -127,7 +122,7 @@ def reveal(path: Path) -> bool:
         if sys.platform == "win32":
             os.startfile(str(target))  # type: ignore[attr-defined]
             return True
-        command = ["open"] if sys.platform == "darwin" else ["xdg-open"]
+        command = ["xdg-open"]
         # Detached, so the file manager outlives this process and its
         # output stays out of our streams.
         subprocess.Popen(

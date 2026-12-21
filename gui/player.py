@@ -27,8 +27,6 @@ def external_player() -> list[str] | None:
     ``winsound`` is handled separately, being a module rather than a
     command.
     """
-    if sys.platform == "darwin" and shutil.which("afplay"):
-        return ["afplay"]
     for command in (["paplay"], ["pw-play"], ["aplay", "-q"],
                     ["ffplay", "-nodisp", "-autoexit", "-loglevel", "quiet"]):
         if shutil.which(command[0]):

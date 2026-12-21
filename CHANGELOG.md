@@ -19,8 +19,22 @@ what users hear, and will say so here.
 
 ## Unreleased
 
+### Changed: the Sponsor button
+- It comes from the indevlin organisation's defaults; this repository's `.github/FUNDING.yml` is gone.
+
+### Removed: macOS
+- No macOS build any more: releases are for Linux and Windows. The scripts may still run on macOS, but nothing is done for it there: `--play` and the window no longer use `afplay`, settings and output are where Linux keeps them, and the app bundle, its signing and notarisation, and `packaging/entitlements.plist` are gone.
+
+### Changed: releases, like the other Indevlin projects
+- The release workflow builds with `scripts/build.sh` on Ubuntu 22.04 and Windows, and only from a tag on a commit main has. A run on a branch stops before building. The `dry_run` option is gone.
+- Release downloads are `EarconGen-YYYYMMDD-linux.tar.gz` and `-windows.zip`, without the processor in the name, with `EarconGen-YYYYMMDD.sha256` in place of `SHA256SUMS.txt`. The checksums are signed for the `earcongen.release` namespace when `SIGNING_KEY` is set, and a new release is announced on Discord when `DISCORD_WEBHOOK_URL` is. Windows binaries are no longer Authenticode-signed.
+- `.github/workflows/tests.yml` runs the tests on Linux and Windows on every push to dev, and checks every family on Linux; `scripts/check_families.sh` does the checking, and `scripts/pre_release.sh` runs both before a release.
+- `.github/workflows/wiki.yml` copies the README, the changelog and `docs/` to the wiki.
+- `USAGE.md` is `docs/usage.md`, beside `docs/building.md`; the archives carry `docs/`.
+- Issue forms, `CONTRIBUTING.md`, and the public key in `signing/`.
+
 ### Changed: local builds
-- `scripts/build.sh` replaces `scripts/build_local.sh`, with `scripts/build.ps1` for Windows. Everything it makes is in `dist/`: `EarconGen-<version>-<platform>`, with `linux`, `macos` or `windows` for the platform, its archive, and its checksums.
+- `scripts/build.sh` replaces `scripts/build_local.sh`, with `scripts/build.ps1` for Windows. Everything it makes is in `dist/`: `EarconGen-<version>-<platform>`, with `linux` or `windows` for the platform, its archive, and its checksums.
 - `--deps`, `--clean`, `--no-archive` and `--install` are new. The smoke test always runs. `--dir` and `--skip-tests` are gone, and `--no-package` is `--no-archive`.
 - The archives' contents are in a folder named for the build. Released archives are unchanged.
 - The release workflow reads this file's `## Released in <version>` sections for the release notes.

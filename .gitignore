@@ -15,7 +15,6 @@ dist/
 
 # Packaging inputs that are not committed; see packaging/icons/README.md
 packaging/icons/*.ico
-packaging/icons/*.icns
 packaging/icons/*.iconset/
 
 # Test and tooling caches

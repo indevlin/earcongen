@@ -66,7 +66,7 @@ The two are kept separate on purpose: installing the generator should not
 pull in 60 MB of Qt, and the scripts should stay copyable into a project
 that has no interest in a GUI.
 
-Prebuilt binaries for Linux, Windows and macOS are attached to each
+Prebuilt binaries for Linux and Windows are attached to each
 [release](https://github.com/indevlin/earcongen/releases). They contain
 the window and carry the command-line scripts alongside, so the archive is
 the whole project rather than just the interface.
@@ -368,7 +368,7 @@ versions.
 Slugs are namespaced per family, so several themes can be generated into
 one directory without colliding. `all` exists so you can hear the whole
 catalogue in one pass — it is not a set anyone should ship. The guidance
-in USAGE.md still stands: past about eight cues people stop telling
+in [docs/usage.md](docs/usage.md) still stands: past about eight cues people stop telling
 members apart, so the answer to needing more is to pick a **different**
 eight, not to ship sixteen.
 
@@ -450,32 +450,13 @@ about 0.6 for `ring_depth` get harsh quickly.
 
 ## Building and releasing
 
-Versions are bare `YYYYMMDD` datestamps in the plain-text `version` file
-at the repository root. A release tag must match it exactly, with no `v`
-prefix, or the workflow stops before it builds anything.
-
 ```bash
 pip install -r requirements-dev.txt
 scripts/build.sh --check           # tests, build, smoke-test, package
 ```
 
-`scripts/build.sh` (`scripts\build.ps1` on Windows) builds for the machine
-it runs on, and puts everything in `dist/`: the binary,
-`EarconGen-<version>-<platform>`; an archive of it with the licence texts
-and the two command-line tools; and a `.sha256` for both. `--install` puts
-the binary in `~/.local/bin` as well. `--help` lists the rest.
-
-The release workflow runs the same PyInstaller spec and the same
-`--cli version` smoke test. The archives it publishes also name the
-processor, as in `linux-x86_64`.
-
-Local builds are not signed. Signing belongs to the workflow, which holds
-the key; a signature made on a workstation would prove nothing about the
-artefacts that workflow publishes.
-
-To cut a release: update `version`, add a `## [YYYYMMDD]` section to
-[CHANGELOG.md](CHANGELOG.md) — the workflow lifts the release notes
-straight out of it — commit, then tag with the same datestamp and push.
+Versions are `YYYYMMDD` dates in the `version` file. Local builds, checking a download, and
+how releases are made on GitHub are in [docs/building.md](docs/building.md).
 
 ## Repository layout
 
@@ -487,10 +468,12 @@ gui/                    the window: controls, playback, platform paths
 version                 YYYYMMDD datestamp; the release tag must match
 packaging/              PyInstaller spec and shared build configuration
 scripts/build.sh        a local build, into dist/; build.ps1 on Windows
+scripts/check_families.sh  generates every family and checks it
+signing/                the public key that signs release checksums
 tests/                  including SHA-256 pins on the core family's audio
 licenses/               LGPL and GPL texts shipped inside every binary
 README.md               this file — what and why
-USAGE.md                full CLI and GUI reference, recipes, extending
+docs/                   the full CLI and GUI reference, and building it
 CHANGELOG.md            what changed, and what it means for compatibility
 THIRD-PARTY-NOTICES.md  numpy, Qt, PyInstaller, and the LGPL obligations
 LICENSE
@@ -498,9 +481,10 @@ LICENSE
 
 ## Documentation
 
-- **[USAGE.md](USAGE.md)** — every flag, the spec file format, recipes,
+- **[docs/usage.md](docs/usage.md)** — every flag, the spec file format, recipes,
   how to add voices and contours, how to load a theme in an application,
   troubleshooting, and ideas for extending the tool.
+- **[docs/building.md](docs/building.md)** — building it, checking a download, and releases.
 - `./earcongen.py --notes` — the principles above, condensed to a screen,
   and available in the window under Help.
 - **[CHANGELOG.md](CHANGELOG.md)** — what changed in each release, and

@@ -19,3 +19,6 @@ ignore = [
 "tests/*" = ["E402"]
 # Analysis, PYZ, EXE and BUNDLE are injected by PyInstaller at exec time.
 "packaging/*.spec" = ["F821", "E402"]
+# The same file in every Indevlin repository, kept identical.
+"scripts/sync_wiki.py" = ["E501"]
+"scripts/discord_release.py" = ["E741", "B904"]
