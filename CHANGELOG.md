@@ -1,6 +1,6 @@
 # earcongen CHANGELOG
 
-Last updated: 20261118
+Last updated: 20261221
 
 **Versions are `YYYYMMDD` datestamps.** The version lives in the plain-text
 `version` file at the repository root, and a release tag must match it
@@ -17,7 +17,7 @@ what users hear, and will say so here.
 
 ---
 
-## Unreleased
+## Released in 20261221
 
 ### Changed: the Sponsor button
 - It comes from the indevlin organisation's defaults; this repository's `.github/FUNDING.yml` is gone.
